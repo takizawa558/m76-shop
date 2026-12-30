@@ -1,0 +1,11 @@
+Демонстрационная сцена M76 SHOP
+Это дизайнерский концепт. Обувь в 3D-витрине не обозначает ни одну позицию каталога магазина.
+
+Materials Variants Shoe, © 2021 Shopify.
+https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/MaterialsVariantsShoe
+Модель лицензирована на условиях Creative Commons Attribution 4.0 International:
+https://creativecommons.org/licenses/by/4.0/
+Сохранён вариант Midnight; неиспользуемые материалы удалены, текстуры уменьшены и заново сжаты. Свет, постер и подиум созданы для этой сцены.
+Автор модели не связан с магазином и не подразумевает одобрения демо.
+
+Three.js and bundled GLTFLoader, MIT license. See THREE-LICENSE.txt.
