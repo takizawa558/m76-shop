@@ -1,20 +1,36 @@
-#hero-scene{position:relative;display:block;width:100%;height:100%;min-height:1px;isolation:isolate;touch-action:pan-y;outline-offset:-3px}
+/* True store photograph on a rendered aluminium plinth, not a 3D scan. */
+#hero-scene{position:absolute;inset:0;display:block;width:100%;height:100%;min-height:1px;isolation:isolate;touch-action:pan-y;outline-offset:-3px;--scene-lift:0%;--tilt-x:0deg;--tilt-y:0deg}
 #hero-scene:focus-visible{outline:2px solid #00d4f0;border-radius:.5rem}
-#hero-scene .m76-poster,#hero-scene .m76-stage-canvas{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
-#hero-scene .m76-poster{opacity:1;transition:opacity .42s ease}
-#hero-scene .m76-stage-canvas{z-index:1;opacity:0;transition:opacity .38s ease}
-#hero-scene.is-live .m76-stage-canvas{opacity:1}
-#hero-scene.is-live .m76-poster{opacity:0}
-#hero-scene.is-live{cursor:grab}#hero-scene.is-dragging{cursor:grabbing}
-#hero-scene .m76-controls{position:absolute;bottom:max(9px,2%);right:max(12px,2%);display:flex;align-items:center;gap:6px;z-index:4;color:#fff}
-#hero-scene .m76-ctrl{padding:0;display:grid;place-items:center;cursor:pointer;width:40px;height:40px;border-radius:50%;border:1px solid #76848b95;color:#f5fbfc;background:#10171ced;box-shadow:none}
+#hero-scene::before,#hero-scene::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
+#hero-scene::before{background:radial-gradient(ellipse at 60% 51%,rgba(97,155,168,.32),rgba(40,84,95,.15) 45%,transparent 73%),conic-gradient(from 147deg at 83% -20%,transparent 0deg,rgba(100,207,231,.045) 11deg,rgba(120,226,250,.082) 19deg,transparent 30deg)}
+#hero-scene::after{opacity:.52;background:radial-gradient(circle at 74% 27%,#9adbe6 .65px,transparent 1.15px),radial-gradient(circle at 65% 16%,#c8f3ff .7px,transparent 1.3px),radial-gradient(circle at 37% 76%,#6f99a5 .8px,transparent 1.1px),radial-gradient(circle at 27.1% 36%,#7ba7b6 .8px,transparent 1.1px),radial-gradient(circle at 82% 45%,#85cad9 .7px,transparent 1.2px)}
+#hero-scene .m76-podium,#hero-scene .m76-photo{position:absolute;display:block;height:auto;pointer-events:none;user-select:none;max-width:none;transform-origin:center}
+#hero-scene .m76-podium{width:85%;max-width:760px;left:50%;bottom:11%;transform:translateX(-50%);z-index:0}
+#hero-scene .m76-shadow{position:absolute;left:50%;bottom:32.5%;width:67%;height:4.5%;background:#030507;opacity:.72;border-radius:50%;filter:blur(clamp(8px,1.3vw,20px));transform:translateX(-50%) scale(var(--shadow-scale,1));pointer-events:none;z-index:1}
+#hero-scene .m76-photo{width:79%;max-width:580px;left:50%;bottom:36%;transform:translateX(-50%) translateY(var(--scene-lift)) perspective(950px) rotateZ(var(--rock,-4deg)) rotateY(var(--tilt-y)) rotateX(var(--tilt-x));z-index:2;backface-visibility:hidden;filter:drop-shadow(0 8px 11px #06101956)}
+#hero-scene:not([data-mode='poster']){cursor:grab}#hero-scene.is-dragging{cursor:grabbing}
+.drop-stage .stage-caption{position:absolute;left:5%;top:auto;bottom:1%;font-size:11px;line-height:1.35;letter-spacing:0;text-transform:none;color:#b9c9cc;display:flex;flex-direction:column;align-items:flex-start;gap:3px;pointer-events:auto;z-index:3}
+.drop-stage .stage-caption strong{font-size:clamp(12px,1.3vw,18px);font-weight:750;color:#fff;letter-spacing:-.02em}
+.drop-stage .stage-caption a{text-decoration:none;min-height:21px;color:#b4d7dd}
+.drop-stage .stage-caption a:hover{text-decoration:underline;color:#00d4f0}
+.drop-stage .stage-caption .stage-source{text-decoration:underline;text-underline-offset:.2em}
+#hero-scene .m76-controls{position:absolute;bottom:1%;right:3.5%;display:flex;align-items:center;gap:5px;z-index:4;color:#fff}
+#hero-scene .m76-ctrl{padding:0;display:grid;place-items:center;cursor:pointer;width:44px;height:44px;border-radius:50%;border:1px solid #76848b95;color:#f5fbfc;background:#10171ced;box-shadow:none}
 #hero-scene .m76-ctrl:focus-visible{outline:2px solid #00d4f0;outline-offset:3px}
 #hero-scene .m76-ctrl:hover{border-color:#00d4f0;color:#00d4f0}
 #hero-scene .m76-ctrl svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
 #hero-scene .m76-screenreader{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
-@media(min-width:700px){#hero-scene .m76-controls{right:1.3rem;bottom:.6rem}}
+@media(min-width:700px){#hero-scene .m76-controls{bottom:1.4%}}
+@media(max-width:640px){
+.drop-stage{height:auto;aspect-ratio:1.14}
+#hero-scene .m76-podium{width:84%;bottom:17%}
+#hero-scene .m76-photo{width:79%;bottom:39.5%}
+#hero-scene .m76-shadow{bottom:36%;width:69%}
+.drop-stage .stage-caption{left:var(--gutter);bottom:1%;font-size:10px;max-width:50%}
+.drop-stage .stage-caption strong{font-size:12px}
+.drop-stage .stage-caption a{min-height:18px}
+#hero-scene .m76-controls{right:var(--gutter);bottom:2%;gap:3px}
+#hero-scene .m76-ctrl{width:42px;height:42px}
+}
+@media(max-width:360px){#hero-scene .m76-controls{gap:2px;right:9px}#hero-scene .m76-ctrl{width:40px;height:40px}.drop-stage .stage-caption{left:11px;font-size:9px}}
 @media(prefers-reduced-motion:reduce){#hero-scene *{transition:none!important}}
-/* A narrow spill of light and a few lit flecks. No moving overlay on the product. */
-#hero-scene::before,#hero-scene::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
-#hero-scene::before{background:conic-gradient(from 147deg at 83% -20%,transparent 0deg,rgba(100,207,231,.045) 11deg,rgba(120,226,250,.082) 19deg,transparent 30deg);mask-image:linear-gradient(to bottom,#0006,#000 36%,transparent 93%)}
-#hero-scene::after{opacity:.52;background:radial-gradient(circle at 74% 27%,#9adbe6 .65px,transparent 1.15px),radial-gradient(circle at 65% 16%,#c8f3ff .7px,transparent 1.3px),radial-gradient(circle at 37% 76%,#6f99a5 .8px,transparent 1.1px),radial-gradient(circle at 27.1% 36%,#7ba7b6 .8px,transparent 1.1px),radial-gradient(circle at 82% 45%,#85cad9 .7px,transparent 1.2px),radial-gradient(circle at 69% 25%,#588696 .5px,transparent .9px),radial-gradient(circle at 53% 14%,#8abccb .6px,transparent 1px)}

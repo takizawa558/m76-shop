@@ -20,7 +20,7 @@
  header.querySelector('.shell-count').textContent=n;header.querySelector('.shell-cart').setAttribute('aria-label','Корзина, товаров: '+n)};
  update();window.addEventListener('pageshow',update);window.addEventListener('storage',update);window.addEventListener('m76:cart',update);
  }
- if(footer)footer.innerHTML='<div class="shell-footer-grid">'+brand+'<nav aria-label="В подвале" class="shell-footer-links">'+links+'<a href="https://vk.ru/m76_shop" rel="noopener noreferrer" target="_blank">ВКонтакте ↗</a><a href="https://t.me/m76shop" rel="noopener noreferrer" target="_blank">Telegram ↗</a></nav></div><p class="shell-footnote"><span>Демомакет. Заказы на сайте не отправляются.</span><a href="assets/m76-3d/credits.txt">Автор 3D-модели</a></p>';
+ if(footer)footer.innerHTML='<div class="shell-footer-grid">'+brand+'<nav aria-label="В подвале" class="shell-footer-links">'+links+'<a href="https://vk.ru/m76_shop" rel="noopener noreferrer" target="_blank">ВКонтакте ↗</a><a href="https://t.me/m76shop" rel="noopener noreferrer" target="_blank">Telegram ↗</a></nav></div><p class="shell-footnote"><span>Демомакет. Заказы на сайте не отправляются.</span><a href="https://vk.ru/m76_shop" rel="noopener noreferrer" target="_blank">Фото товаров · группа M76 ВКонтакте</a></p>';
  const list=q('#home-products');
  if(list){const products=Array.isArray(window.M76_PRODUCTS)?window.M76_PRODUCTS:[];
  const chosen=['01350','00909','01085'].map(code=>products.find(x=>x.code===code)).filter(Boolean);
